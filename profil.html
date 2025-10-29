@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Pembeli — Rio F1 TopUp</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    background-color: #0a0a0f;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  header {
+    background-color: #111;
+    border-bottom: 2px solid #ffcc00;
+    padding: 15px 0;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffcc00;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5em;
+  }
+
+  .brand img {
+    width: 40px;
+    margin-right: 10px;
+    border-radius: 50%;
+  }
+
+  .navlinks a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  .navlinks a:hover {
+    color: #ffcc00;
+  }
+
+  main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+  }
+
+  .profile-box {
+    background-color: #1a1a1f;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+    width: 450px;
+    text-align: center;
+  }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffcc00;
+    margin-bottom: 15px;
+  }
+
+  .profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #ffcc00;
+    object-fit: cover;
+    margin-bottom: 10px;
+  }
+
+  .profile-info, form {
+    text-align: left;
+    background: #111;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 15px;
+  }
+
+  .profile-info p {
+    margin: 8px 0;
+    color: #ddd;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+    color: #ffcc00;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background-color: #1a1a1f;
+    color: #fff;
+    margin-top: 5px;
+    font-size: 0.95em;
+  }
+
+  input[type="file"] {
+    background-color: transparent;
+    border: none;
+  }
+
+  input:focus {
+    outline: 2px solid #ffcc00;
+  }
+
+  .btn {
+    display: inline-block;
+    background-color: #ffcc00;
+    color: #111;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: 0.3s;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background-color: #ffaa00;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #111;
+    color: #888;
+    font-size: 0.9em;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/game-icons/cimarga.jpg" alt="Rio"><span>Rio F1 TopUp</span>
+    </a>
+    <nav class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="daftar.html">Daftar</a>
+      <a href="topup.html">Top Up</a>
+      <a href="bayar.html">Bayar</a>
+      <a href="profil.html">Profil</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="profile-box">
+    <h2>Profil Pembeli</h2>
+
+    <img id="profile-photo" class="profile-pic" src="assets/default-profile.png" alt="Foto Profil">
+
+    <!-- Tampilan profil -->
+    <div id="profile-view" class="profile-info">
+      <p><strong>Nama:</strong> <span id="view-nama">Rio</span></p>
+      <p><strong>Email:</strong> <span id="view-email">rio@example.com</span></p>
+      <p><strong>Game Favorit:</strong> <span id="view-game">epep</span></p>
+      <p><strong>ID Pengguna Game:</strong> <span id="view-id">123456789</span></p>
+    </div>
+
+    <!-- Form edit profil -->
+    <form id="edit-form" class="hidden">
+      <label for="nama">Nama:</label>
+      <input type="text" id="nama">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email">
+
+      <label for="game">Game Favorit:</label>
+      <input type="text" id="game">
+
+      <label for="idGame">ID Pengguna Game:</label>
+      <input type="text" id="idGame">
+
+      <label for="foto">Foto Profil:</label>
+      <input type="file" id="foto" accept="image/*">
+
+      <button type="submit" class="btn">Simpan Perubahan</button>
+    </form>
+
+    <button id="edit-btn" class="btn">Edit Profil</button>
+    <a href="index.html" class="btn">Kembali ke Beranda</a>
+  </div>
+</main>
+
+<footer>
+  © 2025 Rio F1 TopUp Store
+</footer>
+
+<script>
+  const profileView = document.getElementById("profile-view");
+  const editForm = document.getElementById("edit-form");
+  const editBtn = document.getElementById("edit-btn");
+  const profilePhoto = document.getElementById("profile-photo");
+  const fotoInput = document.getElementById("foto");
+
+  // Ambil data dari localStorage
+  const savedProfile = JSON.parse(localStorage.getItem("userProfile")) || {
+    nama: "Rio",
+    email: "rio@example.com",
+    game: "epep",
+    idGame: "123456789",
+    foto: "assets/game-icons stecu.jpg"
+  };
+
+  // Tampilkan data
+  function tampilkanProfil() {
+    document.getElementById("view-nama").textContent = savedProfile.nama;
+    document.getElementById("view-email").textContent = savedProfile.email;
+    document.getElementById("view-game").textContent = savedProfile.game;
+    document.getElementById("view-id").textContent = savedProfile.idGame;
+    profilePhoto.src = savedProfile.foto || "assets/default-profile.png";
+  }
+  tampilkanProfil();
+
+  // Klik tombol Edit
+  editBtn.addEventListener("click", () => {
+    profileView.classList.add("hidden");
+    editForm.classList.remove("hidden");
+    editBtn.classList.add("hidden");
+
+    // Isi form dengan data yang ada
+    document.getElementById("nama").value = savedProfile.nama;
+    document.getElementById("email").value = savedProfile.email;
+    document.getElementById("game").value = savedProfile.game;
+    document.getElementById("idGame").value = savedProfile.idGame;
+  });
+
+  // Preview foto sebelum disimpan
+  fotoInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        profilePhoto.src = ev.target.result; // tampilkan preview
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Saat form disimpan
+  editForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const newProfile = {
+      nama: document.getElementById("nama").value,
+      email: document.getElementById("email").value,
+      game: document.getElementById("game").value,
+      idGame: document.getElementById("idGame").value,
+      foto: profilePhoto.src // simpan base64 gambar
+    };
+
+    // Simpan ke localStorage
+    localStorage.setItem("userProfile", JSON.stringify(newProfile));
+
+    // Update tampilan
+    Object.assign(savedProfile, newProfile);
+    tampilkanProfil();
+
+    // Kembali ke tampilan profil
+    editForm.classList.add("hidden");
+    profileView.classList.remove("hidden");
+    editBtn.classList.remove("hidden");
+
+    alert("Profil berhasil diperbarui!");
+  });
+</script>
+
+</body>
+</html>

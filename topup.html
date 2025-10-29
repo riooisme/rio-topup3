@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Up — Rio F1 TopUp</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {margin:0;background:#0a0a0f;color:#fff;font-family:'Poppins',sans-serif;}
+  header {background:#111;border-bottom:2px solid #ffcc00;padding:15px 0;}
+  .container {width:90%;max-width:1200px;margin:auto;}
+  .navbar {display:flex;justify-content:space-between;align-items:center;}
+  .brand {display:flex;align-items:center;text-decoration:none;color:#ffcc00;font-family:'Orbitron',sans-serif;font-size:1.5em;}
+  .brand img {width:40px;margin-right:10px;border-radius:50%;}
+  main {display:flex;justify-content:center;align-items:center;min-height:80vh;}
+  .topup-box {background:#1a1a1f;padding:40px;border-radius:12px;box-shadow:0 0 15px rgba(255,204,0,0.3);width:450px;text-align:center;}
+  h2 {font-family:'Orbitron',sans-serif;color:#ffcc00;margin-bottom:20px;}
+  select,input {width:100%;padding:12px;border-radius:8px;border:none;margin-bottom:15px;background:#111;color:#fff;font-size:1em;}
+  select:focus,input:focus {outline:2px solid #ffcc00;}
+  option {background-color:#111;color:#fff;}
+  .btn {background:#ffcc00;color:#111;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;transition:0.3s;cursor:pointer;}
+  .btn:hover {background:#ffaa00;}
+  footer {text-align:center;padding:20px 0;background:#111;color:#888;font-size:0.9em;}
+  .price-display {font-size:1.1em;color:#ffcc00;font-weight:bold;margin:10px 0;}
+  .preview-box {margin-top:20px;background:#111;border-radius:10px;padding:15px;text-align:left;font-size:0.95em;color:#ddd;}
+  .preview-box p {margin:6px 0;}
+  .preview-title {color:#ffcc00;font-weight:bold;margin-bottom:5px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="brand"><img src="assets/game-icons/cimarga.jpg" alt="Rio"><span>Rio F1 TopUp</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="topup-box">
+    <h2>Top Up Game</h2>
+
+    <label for="game">Pilih Game:</label>
+    <select id="game">
+      <option value="">-- Pilih Game --</option>
+      <option>Mobile Legends</option>
+      <option>Free Fire</option>
+      <option>PUBG Mobile</option>
+      <option>Valorant</option>
+      <option>FC Mobile</option>
+      <option>E Football</option>
+      <option>Roblox</option>
+      <option>BloodStrike</option>
+    </select>
+
+    <label for="nominal">Pilih Nominal:</label>
+    <select id="nominal">
+      <option value="">-- Pilih Nominal --</option>
+    </select>
+
+    <div id="harga" class="price-display"></div>
+
+    <button class="btn" id="lanjut">Lanjut ke Pembayaran</button>
+
+    <div id="preview" class="preview-box" style="display:none;">
+      <p class="preview-title">Ringkasan Pesanan:</p>
+      <p id="previewGame"></p>
+      <p id="previewNominal"></p>
+      <p id="previewHarga"></p>
+    </div>
+  </div>
+</main>
+
+<footer>© 2025 Rio F1 TopUp Store</footer>
+
+<script>
+  const dataHarga = {
+    "5 Diamonds":4000,"10 Diamonds":8080,"12 Diamonds":9000,"20 Diamonds":12000,
+    "50 Diamonds":14000,"70 Diamonds":16000,"175 Diamonds":25000,
+    "250 Diamonds":50000,"500 Diamonds":125000,"1000 Diamonds":200000
+  };
+
+  const games = ["Mobile Legends","Free Fire","PUBG Mobile","Valorant","FC Mobile","E Football","Roblox","BloodStrike"];
+
+  const gameSelect = document.getElementById("game");
+  const nominalSelect = document.getElementById("nominal");
+  const hargaDisplay = document.getElementById("harga");
+  const previewBox = document.getElementById("preview");
+  const previewGame = document.getElementById("previewGame");
+  const previewNominal = document.getElementById("previewNominal");
+  const previewHarga = document.getElementById("previewHarga");
+
+  // Isi nominal saat game dipilih
+  gameSelect.addEventListener("change", () => {
+    nominalSelect.innerHTML = '<option value="">-- Pilih Nominal --</option>';
+    hargaDisplay.textContent = "";
+    previewBox.style.display = "none";
+    Object.entries(dataHarga).forEach(([nominal, harga]) => {
+      const opt = document.createElement("option");
+      opt.value = nominal;
+      opt.textContent = `${nominal} — Rp ${harga.toLocaleString("id-ID")}`;
+      opt.style.backgroundColor = "gold";
+      opt.style.color = "black";
+      nominalSelect.appendChild(opt);
+    });
+  });
+
+  // Saat nominal dipilih
+  nominalSelect.addEventListener("change", () => {
+    const nominal = nominalSelect.value;
+    const harga = dataHarga[nominal] || 0;
+    const game = gameSelect.value;
+
+    if (game && nominal) {
+      hargaDisplay.textContent = `Harga: Rp ${harga.toLocaleString("id-ID")}`;
+      previewGame.textContent = `🎮 Game: ${game}`;
+      previewNominal.textContent = `💎 Nominal: ${nominal}`;
+      previewHarga.textContent = `💰 Harga: Rp ${harga.toLocaleString("id-ID")}`;
+      previewBox.style.display = "block";
+    }
+  });
+
+  // Lanjut ke pembayaran
+  document.getElementById("lanjut").addEventListener("click", () => {
+    const game = gameSelect.value;
+    const nominal = nominalSelect.value;
+    const harga = dataHarga[nominal] || 0;
+
+    if (!game || !nominal) {
+      alert("Silakan pilih game dan nominal terlebih dahulu!");
+      return;
+    }
+
+    // Simpan ke localStorage
+    localStorage.setItem("pesanan", JSON.stringify({game, nominal, harga}));
+
+    // Pindah ke halaman bayar
+    window.location.href = "bayar.html";
+  });
+</script>
+</body>
+</html>
+ 

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sukses — Rio F1 TopUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* small overrides for success */
+    .success-wrap{display:flex;justify-content:center;align-items:center;padding:64px 0}
+    .success-card{max-width:720px;text-align:center;padding:28px;border-radius:16px;border:1px solid rgba(0,255,102,0.08);box-shadow:0 12px 40px rgba(0,0,0,0.6);background:linear-gradient(180deg,#071,#060)}
+    .tick{width:84px;height:84px;border-radius:50%;display:inline-grid;place-items:center;background:linear-gradient(180deg,#00ff66,#00cc55);color:#062;font-size:42px;font-weight:900;box-shadow:0 8px 30px rgba(0,255,102,0.15)}
+    .meta{margin-top:18px;color:#dfffe6}
+    .order-id{margin-top:12px;color:var(--accent);font-weight:700}
+    .detail-box{margin-top:18px;text-align:left;background:rgba(255,255,255,0.03);padding:14px;border-radius:10px}
+    .detail-box p{margin:8px 0}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><img src="assets/game-icons/cimarga.jpg" alt="Rio">Rio F1 TopUp</a>
+      <div class="header-right">
+        <nav class="navlinks"><a href="index.html">Home</a><a href="topup.html">Top Up</a></nav>
+        <div id="navClock" style="font-weight:700;color:var(--accent);margin-left:18px">--:--:--</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container success-wrap">
+    <div class="success-card">
+      <div class="tick">✓</div>
+      <h2 style="font-family:Orbitron;color:var(--success);margin-top:12px">Pembayaran Berhasil!</h2>
+      <p class="meta">Terima kasih — barang/in-game item akan dikirimkan dalam beberapa menit. Simpan nomor pesanan untuk referensi.</p>
+
+      <div class="order-id" id="orderId">#F1-XXXX</div>
+
+      <div class="detail-box" id="detailBox">
+        <p><strong>Game:</strong> <span id="sGame">-</span></p>
+        <p><strong>User ID:</strong> <span id="sUser">-</span></p>
+        <p><strong>Nominal:</strong> <span id="sNominal">-</span></p>
+        <p><strong>Total Bayar:</strong> <span id="sTotal">-</span></p>
+        <p><strong>Metode Pembayaran:</strong> <span id="sMetode">-</span></p>
+        <p><strong>Waktu Transaksi:</strong> <span id="sTime">-</span></p>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:12px;justify-content:center">
+        <a href="index.html" class="btn btn-outline">Kembali ke Beranda</a>
+        <a href="topup.html" class="btn btn-primary">Top Up Lagi</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">© 2025 Rio F1 TopUp Store</footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Read params from URL and fill fields, and auto-generate order id when missing
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const game = params.get('game') || '-';
+      const userid = params.get('userid') || '-';
+      const nominal = params.get('nominal') || '-';
+      let total = params.get('total') || '-';
+      const metode = params.get('metode') || '-';
+
+      // If total is number-ish without Rp, try to format
+      if(total && !/^Rp/.test(total)){
+        const n = Number(total);
+        if(!isNaN(n)) total = new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR'}).format(n);
+      }
+
+      document.getElementById('sGame').textContent = game;
+      document.getElementById('sUser').textContent = userid;
+      document.getElementById('sNominal').textContent = nominal;
+      document.getElementById('sTotal').textContent = total;
+      document.getElementById('sMetode').textContent = metode;
+
+      // generate order id
+      const orderId = generateOrderId();
+      document.getElementById('orderId').textContent = '#' + orderId;
+
+      // time
+      function updateTime(){
+        const now = new Date();
+        const formatted = now.toLocaleString('id-ID', {
+          weekday:'long', year:'numeric', month:'long', day:'numeric',
+          hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, timeZone:'Asia/Jakarta'
+        }) + ' WIB';
+        document.getElementById('sTime').textContent = formatted;
+      }
+      updateTime();
+      setInterval(updateTime,1000);
+    })();
+  </script>
+</body>
+</html>

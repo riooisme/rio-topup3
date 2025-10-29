@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daftar — Rio F1 TopUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/game-icons/cimarga.jpg" alt="Logo Rio F1 TopUp" style="height:28px;vertical-align:middle;margin-right:8px">
+        Rio F1 TopUp
+      </a>
+      <div class="header-right">
+        <nav class="navlinks" aria-label="Navigasi utama">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+          <a href="topup.html">Top Up</a>
+        </nav>
+        <div id="navClock" style="font-weight:700;color:var(--accent);margin-left:18px">--:--:--</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="center-wrap">
+    <div class="form-box card" role="region" aria-label="Form pendaftaran">
+      <!-- perbaikan: style attribute pada h2 (sebelumnya ada koma bukannya titik koma) -->
+      <h2 style="font-family:'Orbitron', sans-serif; color:var(--accent);">Buat Akun Baru</h2>
+
+      <!-- perbaikan penting: jangan gunakan method="get" untuk password; ganti ke POST -->
+      <!-- jika tidak punya backend, nanti bisa pakai JS untuk menyimpan ke localStorage -->
+      <form action="login.html" method="post" style="margin-top:12px" autocomplete="on">
+        <label for="fullname">Nama lengkap</label>
+        <input id="fullname" type="text" name="fullname" required autocomplete="name">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required autocomplete="email">
+
+        <label for="username">Nama pengguna</label>
+        <input id="username" type="text" name="username" required autocomplete="username">
+
+        <label for="password">Kata sandi</label>
+        <input id="password" type="password" name="password" required autocomplete="new-password" minlength="6">
+
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:10px">Daftar</button>
+      </form>
+
+      <p style="margin-top:10px;color:var(--muted)">
+        Sudah punya akun? <a href="login.html" style="color:var(--accent)">Login</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">© 2025 Rio F1 TopUp Store</footer>
+
+  <!-- jam kecil (fallback jika script.js tidak meng-handle) -->
+  <script>
+    (function updateClock() {
+      const el = document.getElementById('navClock');
+      if (!el) return;
+      function pad(n){ return n.toString().padStart(2,'0'); }
+      function tick() {
+        const now = new Date();
+        const h = pad(now.getHours());
+        const m = pad(now.getMinutes());
+        const s = pad(now.getSeconds());
+        el.textContent = h + ':' + m + ':' + s;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+
+  <!-- file JS eksternal (tetap disertakan jika kamu pakai skrip lain) -->
+  <script src="script.js"></script>
+</body>
+</html>

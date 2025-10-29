@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bayar — Rio F1 TopUp</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {margin:0;background:#0a0a0f;color:#fff;font-family:'Poppins',sans-serif;}
+  header {background:#111;border-bottom:2px solid #ffcc00;padding:15px 0;}
+  .container {width:90%;max-width:1200px;margin:auto;}
+  .brand {text-decoration:none;color:#ffcc00;font-family:'Orbitron',sans-serif;font-size:1.5em;display:flex;align-items:center;}
+  .brand img{width:40px;margin-right:10px;border-radius:50%;}
+  main {max-width:900px;margin:40px auto;padding:20px;}
+  h2 {text-align:center;color:#ffcc00;font-family:'Orbitron',sans-serif;}
+  .card {background:#1a1a1f;border-radius:12px;padding:20px;margin-top:20px;}
+  label {display:block;margin-top:10px;}
+  input,select{width:100%;padding:10px;margin-top:5px;border-radius:8px;border:none;background:#111;color:#fff;}
+  button{margin-top:15px;width:100%;padding:12px;border:none;border-radius:8px;background:#ffcc00;color:#111;font-weight:700;cursor:pointer;}
+  button:hover{background:#ffaa00;}
+  .summary{margin-top:20px;border-top:1px solid #333;padding-top:10px;}
+  footer{text-align:center;padding:20px 0;background:#111;color:#888;font-size:0.9em;margin-top:40px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="index.html" class="brand"><img src="assets/game-icons/cimarga.jpg" alt="Rio">Rio F1 TopUp</a>
+  </div>
+</header>
+
+<main>
+  <h2>Konfirmasi & Pembayaran</h2>
+
+  <div class="card">
+    <form id="payForm" action="selesai.html" method="get">
+      <label>Game</label>
+      <input type="text" id="game" name="game" readonly>
+
+      <label>Nominal</label>
+      <input type="text" id="nominal" name="nominal" readonly>
+
+      <label>Total Harga</label>
+      <input type="text" id="harga" name="harga" readonly>
+
+      <label>User ID</label>
+      <input type="text" id="userid" name="userid" placeholder="Masukkan User ID" required>
+
+      <label>Metode Pembayaran</label>
+      <select id="metode" name="metode" required>
+        <option value="">-- Pilih Metode --</option>
+        <option>QRIS</option>
+        <option>OVO</option>
+        <option>ShopeePay</option>
+        <option>GoPay</option>
+        <option>DANA</option>
+        <option>Bank BRI</option>
+        <option>Bank Mandiri</option>
+        <option>Bank BCA</option>
+        <option>Bank BNI</option>
+      </select>
+
+      <button type="submit">Konfirmasi Pembayaran</button>
+    </form>
+
+    <div class="summary">
+      <h3>Ringkasan Pesanan</h3>
+      <p><b>Game:</b> <span id="sumGame">-</span></p>
+      <p><b>Nominal:</b> <span id="sumNominal">-</span></p>
+      <p><b>Total:</b> <span id="sumHarga">Rp 0</span></p>
+      <p><b>User ID:</b> <span id="sumUser">-</span></p>
+      <p><b>Metode:</b> <span id="sumMetode">-</span></p>
+      <p><b>Waktu:</b> <span id="sumTime">-</span></p>
+    </div>
+  </div>
+</main>
+
+<footer>© 2025 Rio F1 TopUp Store</footer>
+
+<script>
+  // Ambil data dari localStorage
+  const pesanan = JSON.parse(localStorage.getItem("pesanan"));
+  if (pesanan) {
+    document.getElementById("game").value = pesanan.game;
+    document.getElementById("nominal").value = pesanan.nominal;
+    document.getElementById("harga").value = `Rp ${pesanan.harga.toLocaleString("id-ID")}`;
+
+    document.getElementById("sumGame").textContent = pesanan.game;
+    document.getElementById("sumNominal").textContent = pesanan.nominal;
+    document.getElementById("sumHarga").textContent = `Rp ${pesanan.harga.toLocaleString("id-ID")}`;
+  }
+
+  // Update ringkasan real-time
+  const userEl = document.getElementById("userid");
+  const metodeEl = document.getElementById("metode");
+  const sumUser = document.getElementById("sumUser");
+  const sumMetode = document.getElementById("sumMetode");
+  const sumTime = document.getElementById("sumTime");
+
+  userEl.addEventListener("input", e => sumUser.textContent = e.target.value || "-");
+  metodeEl.addEventListener("change", e => sumMetode.textContent = e.target.value);
+
+  // Update waktu setiap detik
+  setInterval(() => {
+    const now = new Date();
+    sumTime.textContent = now.toLocaleString("id-ID", {hour12:false});
+  }, 1000);
+
+  // Hapus data localStorage setelah submit
+  document.getElementById("payForm").addEventListener("submit", () => {
+    localStorage.removeItem("pesanan");
+  });
+</script>
+
+</body>
+</html>
